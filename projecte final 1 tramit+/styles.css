@@ -1,0 +1,165 @@
+/* Campus UAB 3D - estils (aspecte inspirat en uab.cat) */
+:root {
+  --uab: #00703c;          /* verd UAB */
+  --uab-dark: #00482a;     /* verd fosc (peu, hover) */
+  --uab-tint: #e8f2ec;     /* verd molt clar */
+  --fg: #1d1d1b; --muted: #5f6762; --accent: var(--uab);
+  --panel: #ffffff; --line: #d9dedb; --bg: #ffffff; --bg-soft: #f4f6f5;
+  --font-display: "Open Sans", "Segoe UI", Arial, sans-serif;
+  --font-body: "Open Sans", "Segoe UI", Arial, sans-serif;
+}
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--font-body); color: var(--fg); background: var(--bg); line-height: 1.6; font-size: 16px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #f5b400; outline-offset: 2px; }
+#view { position: absolute; inset: 0; }
+
+/* Barra superior d'enllaços (estil uab.cat) */
+.utility { background: var(--bg-soft); border-bottom: 1px solid var(--line); font-size: .78rem; }
+.utility .in { max-width: 1600px; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; gap: 16px; }
+.utility ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.utility a { display: block; padding: 7px 12px; color: var(--fg); text-decoration: none; }
+.utility a:hover { color: var(--uab); background: #fff; }
+.utility .lang a[aria-current] { color: var(--uab); font-weight: 700; }
+
+/* Capçalera principal */
+.top { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 3px solid var(--uab); }
+.top .in { max-width: 1600px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; gap: 28px; }
+.logo { display: flex; align-items: center; text-decoration: none; flex: none; }
+.logo img { height: 52px; display: block; }
+.logo .wm { font-weight: 700; font-size: 1.05rem; line-height: 1.15; color: var(--uab); max-width: 190px; }
+.logo img[hidden], .logo .wm[hidden] { display: none; }
+.mainnav { flex: 1; }
+.mainnav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+.mainnav a { display: block; padding: 10px 14px; color: var(--fg); font-weight: 600; font-size: .95rem; text-decoration: none; border-bottom: 3px solid transparent; }
+.mainnav a:hover, .mainnav a[aria-current] { color: var(--uab); border-bottom-color: var(--uab); }
+.search { position: relative; width: 300px; flex: none; }
+.search input { width: 100%; box-sizing: border-box; font: inherit; font-size: .9rem; padding: 9px 14px; border: 1px solid #9aa5a0;
+  border-radius: 0; background: #fff; color: var(--fg); }
+.search input:focus { border-color: var(--uab); box-shadow: inset 0 0 0 1px var(--uab); outline: none; }
+.search small { position: absolute; left: 0; top: 100%; font-size: .75rem; color: #b3261e; }
+
+/* Capçalera de pàgina */
+.pagehead { max-width: 1600px; margin: 0 auto; padding: 18px 22px 0; box-sizing: border-box; }
+.crumbs { font-size: .8rem; color: var(--muted); }
+.crumbs a { color: var(--uab); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs span { margin: 0 6px; }
+.pagehead h1 { margin: 6px 0 0; font-size: 2rem; font-weight: 700; color: var(--uab); letter-spacing: -0.01em; }
+
+/* Requadre del mapa */
+.frame { position: relative; overflow: hidden; height: calc(100vh - 250px); min-height: 480px; width: calc(100% - 44px);
+  max-width: 1556px; margin: 16px auto 0; border: 1px solid var(--line); border-top: 4px solid var(--uab); border-radius: 0; background: #e6ebe8; }
+.down { display: block; width: max-content; margin: 16px auto 0; color: var(--uab); font-weight: 700; text-decoration: none; padding: 8px 20px; border: 2px solid var(--uab); }
+.down:hover { background: var(--uab); color: #fff; }
+
+/* Contingut explicatiu */
+.content { max-width: 960px; margin: 0 auto; padding: 20px 22px 50px; }
+.content section { margin-top: 44px; }
+.content h2 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--uab); font-size: 1.55rem; font-weight: 700; color: var(--uab); }
+.content p { margin: 0 0 12px; }
+.lead { font-size: 1.1rem; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 4px solid var(--uab); }
+.timeline li { margin: 0 0 14px; }
+.timeline b { color: var(--uab); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--bg-soft); border: 0; border-top: 4px solid var(--uab); border-radius: 0; padding: 14px 16px; }
+.card h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: var(--uab-dark); }
+.card p { margin: 0; font-size: .88rem; color: var(--muted); }
+.facts { padding-left: 20px; }
+.facts li { margin-bottom: 8px; }
+.facts li::marker { color: var(--uab); }
+
+/* Peu (estil uab.cat) */
+footer { background: var(--uab-dark); color: #e6efe9; font-size: .85rem; }
+footer .in { max-width: 1600px; margin: 0 auto; padding: 32px 22px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+footer h2 { margin: 0 0 8px; font-size: .95rem; font-weight: 700; color: #fff; }
+footer p { margin: 0 0 6px; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li { margin-bottom: 4px; }
+footer a { color: #e6efe9; text-decoration: none; }
+footer a:hover { color: #fff; text-decoration: underline; }
+footer .legal { border-top: 1px solid rgba(255,255,255,.2); padding: 14px 22px; text-align: center; font-size: .78rem; color: #b9cdc2; }
+
+@media (max-width: 960px) {
+  .mainnav { display: none; }
+  .top .in { justify-content: space-between; }
+  footer .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .utility .in ul:first-child { display: none; }
+  .top .in { flex-wrap: wrap; gap: 10px; }
+  .search { width: 100%; }
+  .pagehead h1 { font-size: 1.6rem; }
+  .frame { height: calc(100vh - 290px); }
+}
+
+.title {
+  position: absolute; top: 14px; left: 14px; z-index: 5; pointer-events: none;
+  background: rgba(255,255,255,.92); border-left: 4px solid var(--uab);
+  padding: 8px 14px; max-width: calc(100vw - 300px); box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.title span { font-size: .82rem; color: var(--fg); }
+
+.tip {
+  position: absolute; z-index: 10; width: 260px; pointer-events: none;
+  background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--uab); border-radius: 0;
+  padding: 14px 16px 16px; box-shadow: 0 10px 28px rgba(0,0,0,.25);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tip[hidden] { display: none; }
+.kind { font-size: .72rem; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+.tip h2 { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.desc { margin: 0; min-height: 4.5em; padding-top: 8px; border-top: 1px solid var(--line); font-size: .85rem; line-height: 1.5; }
+.desc:empty::before { content: "Descripció pendent."; color: var(--muted); font-style: italic; }
+
+.warn {
+  position: absolute; z-index: 6; left: 14px; bottom: 14px; right: 14px; max-width: 520px;
+  background: #fff3cd; color: #5c4400; border: 1px solid #e6cf84; border-radius: 0;
+  padding: 8px 12px; font-size: .82rem;
+}
+.warn[hidden] { display: none; }
+
+/* Filtre d'edificacions (dreta) */
+.filter {
+  position: absolute; z-index: 6; top: 14px; right: 14px; width: 250px; max-width: calc(100vw - 28px);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: .88rem;
+}
+.filter summary {
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none;
+  padding: 11px 14px; background: var(--uab); color: #fff; font-size: .95rem; font-weight: 700;
+}
+.filter summary::-webkit-details-marker { display: none; }
+.filter summary::after { content: "▾"; color: #fff; transition: transform .15s; }
+.filter:not([open]) summary::after { transform: rotate(-90deg); }
+.filter-body { padding: 4px 14px 14px; }
+.frow { display: flex; align-items: center; gap: 10px; padding: 8px 0; cursor: pointer; }
+.frow input { width: 18px; height: 18px; margin: 0; flex: none; }
+.frow .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
+.frow .fname { flex: 1; }
+.frow .fcount { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.fbtns { display: flex; gap: 8px; margin-top: 6px; }
+.fbtns button {
+  flex: 1; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; padding: 7px 8px;
+  border: 1px solid var(--uab); background: #fff; border-radius: 0; color: var(--uab);
+}
+.fbtns button:hover { background: var(--uab); color: #fff; }
+
+.edit {
+  position: absolute; z-index: 6; top: 14px; right: 278px; width: 300px; max-width: calc(100vw - 300px);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 0;
+  padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: .82rem;
+}
+.edit[hidden] { display: none; }
+.edit select, .edit textarea, .edit button { font: inherit; }
+.edit textarea { height: 110px; resize: vertical; }
+.edit button { cursor: pointer; padding: 6px 10px; }
+@media (max-width: 760px) {
+  .title { max-width: calc(100vw - 100px); }
+  .edit { top: auto; bottom: 60px; right: 14px; max-width: calc(100vw - 28px); }
+}
+
+.credit {
+  position: absolute; z-index: 5; right: 14px; bottom: 14px; font-size: .72rem; color: var(--muted);
+  background: rgba(255,255,255,.85); padding: 3px 8px; pointer-events: none;
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus UAB 3D</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="utility">
+  <div class="in">
+    <ul>
+      <li><a href="https://www.uab.cat/web/estudis-1345661720635.html" target="_blank" rel="noopener">Futurs estudiants</a></li>
+      <li><a href="https://www.uab.cat/web/sala-de-premsa-1345828728103.html" target="_blank" rel="noopener">Premsa</a></li>
+      <li><a href="https://www.uab.cat" target="_blank" rel="noopener">Empreses</a></li>
+      <li><a href="https://directori.uab.cat/uabdirectori/" target="_blank" rel="noopener">Directori</a></li>
+    </ul>
+    <ul class="lang">
+      <li><a href="#" aria-current="true">Català</a></li>
+      <li><a href="https://www.uab.cat/web/universitat-autonoma-de-barcelona-1345467954409.html" target="_blank" rel="noopener">Español</a></li>
+      <li><a href="https://www.uab.cat/web/universitat-autonoma-de-barcelona-1345467954774.html" target="_blank" rel="noopener">English</a></li>
+    </ul>
+  </div>
+</div>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="https://www.uab.cat" target="_blank" rel="noopener" aria-label="Universitat Autònoma de Barcelona">
+      <img src="logo-uab.png" alt="Universitat Autònoma de Barcelona" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="wm" hidden>Universitat Autònoma de Barcelona</span>
+    </a>
+    <nav class="mainnav" aria-label="Navegació principal">
+      <ul>
+        <li><a href="https://www.uab.cat/web/estudis-1345661720635.html" target="_blank" rel="noopener">Estudis</a></li>
+        <li><a href="https://portalrecerca.uab.cat/ca" target="_blank" rel="noopener">Recerca</a></li>
+        <li><a href="https://www.uab.cat" target="_blank" rel="noopener">Internacional</a></li>
+        <li><a href="#" aria-current="page">Viure al campus</a></li>
+        <li><a href="https://www.uab.cat" target="_blank" rel="noopener">La UAB</a></li>
+        <li><a href="https://www.uab.cat/web/sala-de-premsa-1345828728103.html" target="_blank" rel="noopener">Sala de premsa</a></li>
+      </ul>
+    </nav>
+    <div class="search">
+      <input id="search" type="search" list="search-list" placeholder="Cerca facultat, cafeteria o pàrquing…" autocomplete="off" aria-label="Cerca al mapa">
+      <datalist id="search-list"></datalist>
+      <small id="search-msg" hidden>Cap resultat</small>
+    </div>
+  </div>
+</header>
+
+
+<main>
+<div class="pagehead">
+  <nav class="crumbs" aria-label="Camí de navegació"><a href="https://www.uab.cat/web/universitat-autonoma-de-barcelona-1345467950436.html" target="_blank" rel="noopener">Inici</a><span>/</span><a href="#">Viure al campus</a><span>/</span>Campus UAB 3D</nav>
+  <h1>Campus UAB 3D</h1>
+</div>
+<section class="frame" id="frame">
+<div id="view"></div>
+<div class="title"><span>Passa el ratolí per una icona d'edifici</span></div>
+<div id="tip" class="tip" hidden>
+  <span class="kind" id="tip-kind"></span>
+  <h2 id="tip-name"></h2>
+  <p class="desc" id="tip-desc"></p>
+</div>
+<div id="warn" class="warn" hidden></div>
+
+<details id="filter" class="filter" open>
+  <summary>Filtre d'edificacions</summary>
+  <div class="filter-body">
+    <div id="filter-list"></div>
+    <div class="fbtns">
+      <button type="button" id="f-all">Mostra-ho tot</button>
+      <button type="button" id="f-none">Amaga-ho tot</button>
+    </div>
+  </div>
+</details>
+
+<div id="edit" class="edit" hidden>
+  <strong>Mode edició de posicions</strong>
+  <span>Tria un element i fes clic al mapa on ha d'anar. Després copia el text de sota.</span>
+  <select id="edit-select"></select>
+  <textarea id="edit-out" readonly></textarea>
+  <button id="edit-copy" type="button">Copia les coordenades</button>
+</div>
+<div class="credit">Escena 3D: OpenData UAB</div>
+</section>
+<a class="down" href="#campus">Descobreix el campus ↓</a>
+
+<div class="content" id="campus">
+  <section>
+    <h2>El campus d'un cop d'ull</h2>
+    <p class="lead">El campus de la Universitat Autònoma de Barcelona (UAB) ocupa unes 260 hectàrees a Bellaterra, dins el municipi de Cerdanyola del Vallès, entre l'autopista B-30 i el barri de Bellaterra. Rep més de 50.000 persones entre estudiants, professorat, personal i visitants, i unes 2.250 viuen a la Vila Universitària. És, en la pràctica, una petita ciutat dins una altra ciutat.</p>
+    <p>Hi conviuen dotze facultats i una escola d'enginyeria, biblioteques, residències, un hotel, un cinema, un hospital veterinari, zones verdes, bars i cafeteries, i grans pàrquings. Tot això és el que pots explorar al mapa de dalt.</p>
+  </section>
+
+  <section>
+    <h2>Una mica d'història</h2>
+    <ul class="timeline">
+      <li><b>1968.</b> El 6 de juny es promulga el decret de creació de la UAB, el mateix que crea nous centres universitaris a Madrid, Bilbao, Santander, Sant Sebastià i Badajoz. Un mes després es creen les quatre primeres facultats: Medicina, Ciències, Ciències Econòmiques i Filosofia i Lletres. El campus de Bellaterra encara no existia.</li>
+      <li><b>1969.</b> S'adquireixen 96 hectàrees a Cerdanyola del Vallès per 150 milions de pessetes (l'equivalent a uns 900.000 euros).</li>
+      <li><b>Principis dels anys 70.</b> Es construeixen els primers edificis: una gran biblioteca (avui el Rectorat), els edificis B i C i la plaça Cívica.</li>
+      <li><b>1971–1972.</b> Arriben la Facultat de Dret i la de Ciències de la Informació (1971, l'actual Comunicació) i l'Escola Universitària de Traductors i Intèrprets (1972).</li>
+      <li><b>1976.</b> Es proclama una declaració de principis per a una Universitat Autònoma amb govern democràtic, clau en la renovació universitària durant la Transició.</li>
+      <li><b>1978.</b> El juliol, la UAB s'acull a la tutela de la Generalitat de Catalunya.</li>
+      <li><b>2018.</b> Celebra el 50è aniversari.</li>
+      <li><b>Avui.</b> Afronta la primera gran reforma urbanística en mig segle, per fer del recinte un campus més dens, obert i connectat amb Cerdanyola, Sant Cugat, Sabadell i tot el Vallès.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Facultats i escola</h2>
+    <p>Aquestes són les tretze icones verdes del mapa. Passa-hi el ratolí per veure'n la fitxa.</p>
+    <div class="cards">
+      <div class="card"><h3>Ciències</h3><p>Matemàtiques, física, química, geologia i altres ciències experimentals.</p></div>
+      <div class="card"><h3>Biociències</h3><p>Biologia, bioquímica, biotecnologia, genètica i microbiologia.</p></div>
+      <div class="card"><h3>Medicina</h3><p>Una de les quatre facultats fundacionals, amb docència també en hospitals universitaris.</p></div>
+      <div class="card"><h3>Veterinària</h3><p>Formació veterinària i d'aliments, amb l'Hospital Clínic Veterinari al campus.</p></div>
+      <div class="card"><h3>Escola d'Enginyeria</h3><p>Informàtica, telecomunicacions, electrònica i química.</p></div>
+      <div class="card"><h3>Filosofia i Lletres</h3><p>Història, filosofia, geografia, arqueologia, filologies i humanitats; també fundacional.</p></div>
+      <div class="card"><h3>Psicologia</h3><p>Psicologia i logopèdia, amb una forta tradició de recerca.</p></div>
+      <div class="card"><h3>Ciències de l'Educació</h3><p>Mestres d'infantil i primària, pedagogia i educació social.</p></div>
+      <div class="card"><h3>Traducció i Interpretació</h3><p>Hereva de l'Escola de Traductors i Intèrprets creada el 1972.</p></div>
+      <div class="card"><h3>Ciències de la Comunicació</h3><p>Periodisme, publicitat i comunicació audiovisual; descendent de Ciències de la Informació.</p></div>
+      <div class="card"><h3>Dret</h3><p>Dret i criminologia; creada el 1971.</p></div>
+      <div class="card"><h3>Economia i Empresa</h3><p>Economia, direcció d'empreses i màrqueting; hereva de Ciències Econòmiques.</p></div>
+      <div class="card"><h3>Polítiques i Sociologia</h3><p>Ciència política, gestió pública i sociologia.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Viure i moure's pel campus</h2>
+    <p>La Fundació UAB gestiona part del patrimoni del campus: la Vila Universitària (el complex residencial), l'Hotel Campus, l'Edifici Blanc —amb botigues i un cinema— i l'Hospital Clínic Veterinari. Als bars i cafeteries de cada zona hi pots fer una pausa, i els pàrquings donen servei a qui hi arriba en cotxe.</p>
+    <p>Per als qui prefereixen el transport públic, el campus té l'estació Universitat Autònoma dels Ferrocarrils de la Generalitat, que el connecta amb Barcelona, Sant Cugat i Sabadell.</p>
+  </section>
+
+  <section>
+    <h2>Curiositats</h2>
+    <ul class="facts">
+      <li>El nom «Autònoma» evoca la Universitat Autònoma de Barcelona de 1933, impulsada per la Generalitat durant la República.</li>
+      <li>Va néixer a la vegada que altres universitats i centres nous, com els de Madrid i Bilbao, amb un sol decret.</li>
+      <li>Medicina i Filosofia i Lletres van arrencar el curs 1968-1969; Ciències i Economia van començar el 1969.</li>
+      <li>Els terrenys inicials eren 96 hectàrees; avui el campus en té unes 260.</li>
+      <li>Entre residència, hotel, cinema i hospital veterinari, el campus té vida pròpia més enllà de les aules.</li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="in">
+    <div>
+      <h2>Universitat Autònoma de Barcelona</h2>
+      <p>Campus de Bellaterra<br>08193 Bellaterra (Cerdanyola del Vallès)</p>
+      <p><a href="https://www.uab.cat" target="_blank" rel="noopener">www.uab.cat</a></p>
+    </div>
+    <div>
+      <h2>Enllaços</h2>
+      <ul>
+        <li><a href="https://www.uab.cat/web/estudis-1345661720635.html" target="_blank" rel="noopener">Estudis</a></li>
+        <li><a href="https://www.uab.cat/web/estudis/visita-la-uab-1345811559072.html" target="_blank" rel="noopener">Visita la UAB</a></li>
+        <li><a href="https://www.uab.cat/web/sala-de-premsa-1345828728103.html" target="_blank" rel="noopener">Sala de premsa</a></li>
+        <li><a href="https://directori.uab.cat/uabdirectori/" target="_blank" rel="noopener">Directori</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Sobre aquest mapa</h2>
+      <p>Dades extretes de pàgines institucionals de la UAB i de l'Ajuntament de Cerdanyola del Vallès.</p>
+      <p>Escena 3D: OpenData UAB.</p>
+    </div>
+  </div>
+  <div class="legal">Pàgina de demostració inspirada en la imatge de uab.cat.</div>
+</footer>
+
+<script src="https://js.arcgis.com/4.30/"></script>
+<script src="app.js"></script>
+</body>
+</html>
