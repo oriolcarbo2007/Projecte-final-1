@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del campus UAB</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/light/main.css">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #e6ebe8; }
+  #view { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+
+<script src="https://js.arcgis.com/4.30/"></script>
+<script>
+require(["esri/WebScene", "esri/Map", "esri/views/SceneView", "esri/layers/GraphicsLayer", "esri/Graphic"],
+function (WebScene, EsriMap, SceneView, GraphicsLayer, Graphic) {
+
+  var SCENE_ITEM_ID = "ec29cf29463f4f70957b0f94a0befb57"; // Escena Base 3D Campus UAB (OpenData UAB)
+  var CENTRE = { lat: 41.5008, lon: 2.1070 };
+
+  /* Tipus de xinxeta: color, mida i dibuix de la icona */
+  var TYPES = {
+    faculty: { color: "#00703c", size: 38,
+      glyph: '<path d="M4 21V6l8-3 8 3v15"/><path d="M2 21h20"/><path d="M8.5 9h1.5M14 9h1.5M8.5 13h1.5M14 13h1.5"/><path d="M10.5 21v-4h3v4"/>' },
+    parking: { color: "#2f5d9e", size: 32,
+      glyph: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>' },
+    bar: { color: "#c2410c", size: 32,
+      glyph: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>' }
+  };
+
+  /* Xinxetes: [tipus, nom (només orientatiu), latitud, longitud] */
+  var PINS = [
+    // Facultats i escoles
+    ["faculty", "Ciències", 41.500296, 2.108226],
+    ["faculty", "Biociències", 41.500060, 2.107988],
+    ["faculty", "Medicina", 41.498480, 2.105515],
+    ["faculty", "Veterinària", 41.505944, 2.099031],
+    ["faculty", "Escola d'Enginyeria", 41.500249, 2.112042],
+    ["faculty", "Filosofia i Lletres", 41.503124, 2.107500],
+    ["faculty", "Psicologia", 41.502784, 2.106704],
+    ["faculty", "Ciències de l'Educació", 41.505243, 2.105788],
+    ["faculty", "Traducció i Interpretació", 41.504713, 2.104992],
+    ["faculty", "Ciències de la Comunicació", 41.499880, 2.103886],
+    ["faculty", "Dret", 41.500627, 2.105144],
+    ["faculty", "Economia i Empresa", 41.502471, 2.106407],
+    ["faculty", "Ciències Polítiques i Sociologia", 41.502642, 2.105812],
+    // Pàrquings
+    ["parking", "Carrer de l'Escoleta", 41.507346, 2.101878],
+    ["parking", "Uni 2", 41.506666, 2.104580],
+    ["parking", "Biblioteca d'Educació", 41.505595, 2.106233],
+    ["parking", "Estació (zona Rectorat)", 41.502751, 2.103012],
+    ["parking", "Travessera dels Turons", 41.503105, 2.099118],
+    ["parking", "Avinguda de Serragalliners", 41.500835, 2.113505],
+    ["parking", "Edifici M", 41.497989, 2.105813],
+    ["parking", "Avinguda de Can Domènech", 41.497788, 2.106905],
+    // Restaurants i cafeteries
+    ["bar", "Cafeteria de Veterinària", 41.504235, 2.097886],
+    ["bar", "Restaurant Rectorat", 41.504458, 2.100925],
+    ["bar", "UAB Bar by Dumas", 41.503264, 2.102592],
+    ["bar", "Restaurant de la Plaça", 41.502227, 2.103642],
+    ["bar", "Bar Autoservei", 41.505194, 2.104510],
+    ["bar", "Cafeteria de Lletres i Psicologia", 41.503666, 2.106597],
+    ["bar", "Cafeteria (zona Dret)", 41.501368, 2.105533],
+    ["bar", "Bar Cafeteria de les Facultats", 41.500286, 2.107829],
+    ["bar", "Cafeteria d'Enginyeria", 41.500152, 2.111498],
+    ["bar", "El Cau (Vila Universitària)", 41.499595, 2.098405],
+    ["bar", "Frankfurt de la Vila", 41.499628, 2.099497]
+  ];
+
+  /* Icona SVG circular, una per tipus */
+  function iconFor(t) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">' +
+      '<circle cx="32" cy="32" r="29" fill="' + t.color + '" stroke="#ffffff" stroke-width="4"/>' +
+      '<g transform="translate(14 14) scale(1.5)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      t.glyph + '</g></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  var layer = new GraphicsLayer({ elevationInfo: { mode: "relative-to-scene" } });
+
+  PINS.forEach(function (p) {
+    var t = TYPES[p[0]];
+    if (!t.href) t.href = iconFor(t);
+    layer.add(new Graphic({
+      geometry: { type: "point", longitude: p[3], latitude: p[2], z: 0 },
+      symbol: {
+        type: "point-3d",
+        symbolLayers: [{ type: "icon", resource: { href: t.href }, size: t.size, anchor: "bottom" }],
+        verticalOffset: { screenLength: 46, maxWorldLength: 250, minWorldLength: 12 },
+        callout: { type: "line", size: 1.5, color: t.color, border: { color: [255, 255, 255] } }
+      }
+    }));
+  });
+
+  /* Vista 3D: escena d'OpenData UAB, amb mapa base de reserva si no es pot carregar */
+  function start(map, isFallback) {
+    var opts = { container: "view", map: map, qualityProfile: "medium", popupEnabled: false };
+    if (isFallback) {
+      opts.camera = { position: { longitude: CENTRE.lon, latitude: CENTRE.lat - 0.007, z: 900 }, tilt: 62, heading: 0 };
+    }
+    var view = new SceneView(opts);
+    map.add(layer);
+    view.when(function () {
+      view.popupEnabled = false;
+      if (view.popup) { view.popup.autoOpenEnabled = false; view.popup.close(); }
+      map.allLayers.forEach(function (l) {
+        if (l !== layer && "popupEnabled" in l) l.popupEnabled = false;
+      });
+    });
+  }
+
+  var scene = new WebScene({ portalItem: { id: SCENE_ITEM_ID } });
+  scene.load().then(function () { start(scene, false); })
+    .catch(function () { start(new EsriMap({ basemap: "satellite", ground: "world-elevation" }), true); });
+});
+</script>
+</body>
+</html>

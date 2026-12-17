@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del campus UAB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --uab: #00703c;
+    --uab-dark: #00482a;
+    --uab-tint: #e8f2ec;
+    --blue: #2f5d9e;
+    --orange: #c2410c;
+    --fg: #1d1d1b;
+    --muted: #5f6762;
+    --line: #d9dedb;
+    --soft: #f4f6f5;
+    --font: "Open Sans", "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--fg); background: #fff; line-height: 1.6; font-size: 16px; }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+
+  /* Capçalera */
+  .intro { padding: 56px 0 36px; border-top: 6px solid var(--uab); }
+  .intro h1 { margin: 0 0 14px; font-size: 2.4rem; line-height: 1.15; font-weight: 700; color: var(--uab); letter-spacing: -0.01em; }
+  .intro p { margin: 0; max-width: 62ch; font-size: 1.1rem; color: var(--fg); }
+
+  /* Quatre targetes */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: 56px; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px; background: var(--soft); border-top: 4px solid var(--uab); }
+  .card h2 { margin: 6px 0 0; font-size: 1.2rem; font-weight: 700; color: var(--uab-dark); line-height: 1.25; }
+  .card p { margin: 0; font-size: .95rem; color: var(--muted); max-width: 52ch; }
+
+  /* Icona rodona, com les xinxetes del mapa */
+  .pin { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%;
+    background: var(--uab); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line); }
+  .pin svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pin.tri { background: conic-gradient(var(--uab) 0 33.34%, var(--blue) 0 66.67%, var(--orange) 0); }
+
+  /* Llista de colors dins la targeta 2 */
+  .colors { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }
+  .colors li { display: flex; align-items: center; gap: 10px; }
+  .colors i { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
+  .colors .g { background: var(--uab); }
+  .colors .b { background: var(--blue); }
+  .colors .o { background: var(--orange); }
+  .colors span { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  /* Bloc del botó */
+  .go { background: var(--uab-dark); color: #fff; text-align: center; padding: 52px 22px 40px; }
+  .go h2 { margin: 0 0 8px; font-size: 1.6rem; font-weight: 700; }
+  .go p { margin: 0 auto 26px; max-width: 48ch; color: #cfe0d5; }
+  .btn { display: inline-block; padding: 14px 34px; background: #fff; color: var(--uab); font: inherit; font-weight: 700; font-size: 1.05rem;
+    text-decoration: none; border: 2px solid #fff; transition: background-color .15s, color .15s; }
+  .btn:hover { background: var(--uab); color: #fff; }
+  .btn:focus-visible { outline: 3px solid #f5b400; outline-offset: 3px; }
+  .credit { margin-top: 34px; font-size: .78rem; color: #9fbcab; }
+
+  @media (max-width: 760px) {
+    .intro { padding: 36px 0 26px; }
+    .intro h1 { font-size: 1.8rem; }
+    .cards { grid-template-columns: 1fr; padding-bottom: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="wrap">
+    <h1>Mapa del campus UAB</h1>
+    <p>Un mapa 3D del campus de Bellaterra amb les facultats, els pàrquings i els llocs on menjar. Abans d'obrir-lo, aquí tens quatre coses que cal saber.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="cards">
+
+      <article class="card">
+        <div class="pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <h2>El campus en tres dimensions</h2>
+        <p>El mapa mostra el campus com una escena 3D. Pots apropar-te, allunyar-te i inclinar la vista per veure els edificis des de qualsevol angle.</p>
+      </article>
+
+      <article class="card">
+        <div class="pin tri">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h2>Cada color és un tipus de lloc</h2>
+        <p>Les xinxetes tenen el color del que representen.</p>
+        <ul class="colors">
+          <li><i class="g"></i>Facultats i escoles <span>13</span></li>
+          <li><i class="b"></i>Pàrquings <span>8</span></li>
+          <li><i class="o"></i>Restaurants i cafeteries <span>11</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+        </div>
+        <h2>Com et mous pel mapa</h2>
+        <p>Arrossega amb el ratolí per desplaçar-te, fes girar la roda per fer zoom i arrossega amb el botó dret per girar la vista. Al mòbil, mou el mapa amb un dit i gira'l amb dos. Els botons de la cantonada serveixen per apropar-te, canviar entre moure i girar, i tornar al nord.</p>
+      </article>
+
+      <article class="card">
+        <div class="pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h2>Les posicions són aproximades</h2>
+        <p>Les xinxetes s'han situat a partir de coordenades oficials de la UAB i de captures de mapes, amb un marge d'error d'uns 25 a 50 metres. Només s'hi mostren els pàrquings de cotxes, no els de bicicletes.</p>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<section class="go">
+  <h2>Ara el pots provar</h2>
+  <p>El mapa s'obre en una pàgina pròpia, a pantalla completa.</p>
+  <!-- Posa l'URL del mapa dins l'atribut href, per exemple: href="https://elteuusuari.github.io/elrepo/mapa-uab.html" -->
+  <a class="btn" href="#">Obre el mapa del campus</a>
+  <div class="credit">Escena 3D: OpenData UAB</div>
+</section>
+
+</body>
+</html>
